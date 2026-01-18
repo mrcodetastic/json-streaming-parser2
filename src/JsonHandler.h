@@ -29,9 +29,6 @@ SOFTWARE.
 See more at http://blog.squix.ch and https://github.com/squix78/json-streaming-parser
 */
 
-#ifndef JSON_HANDLER_H
-#define JSON_HANDLER_H
-
 #include <Arduino.h>
 #include "ElementPath.h"
 #include "ElementValue.h"
