@@ -411,9 +411,10 @@ boolean JsonStreamingParser::isHexCharacter(char c) {
   }
 
 int JsonStreamingParser::getHexArrayAsDecimal(char hexArray[], int length) {
+    if (length <= 0) return 0;
     int result = 0;
-    for (int i = length; i >= 0; i--) {
-      char current = hexArray[length - i - 1];
+    for (int i = 0; i < length; i++) {
+      char current = hexArray[i];
       int value = 0;
       if (current >= 'a' && current <= 'f') {
         value = current - 'a' + 10;
@@ -421,6 +422,9 @@ int JsonStreamingParser::getHexArrayAsDecimal(char hexArray[], int length) {
         value = current - 'A' + 10;
       } else if (current >= '0' && current <= '9') {
         value = current - '0';
+      } else {
+        // invalid hex character; treat as zero
+        value = 0;
       }
       result = (result << 4) | value;
     }
