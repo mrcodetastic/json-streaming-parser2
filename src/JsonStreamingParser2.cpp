@@ -318,7 +318,7 @@ void JsonStreamingParser::endObject() {
       errorMessage = "Unexpected end of object - stack underflow";
       return;
     }
-    int popped = stack[stackPos];
+    int popped = stack[stackPos-1];
     stackPos--;
     path.pop();
     if (popped != STACK_OBJECT) {
