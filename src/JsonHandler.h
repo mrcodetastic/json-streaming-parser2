@@ -1,6 +1,3 @@
-#ifndef JSON_HANDLER_H
-#define JSON_HANDLER_H
-
 /**The MIT License (MIT)
 
 Copyright (c) 2015 by Daniel Eichhorn
